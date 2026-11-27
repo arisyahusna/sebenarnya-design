@@ -182,8 +182,8 @@ export const heroSlides = [
 // `sep` = show a thousands separator (1,016)
 export const viewershipStats = [
   { value: 456, unit: 'juta+', text: 'lawatan sebulan sejak pelancaran pada Mac 2017.' },
-  { value: 4135, sep: true, text: 'artikel diterbitkan sejak Mac 2017 sehingga 15 Nov 2026.' },
-  { value: 253493, sep:true, unit: 'mesej', text: 'mesej diproses oleh AIFA Chatbot setakat 15 Nov 2026.' },
+  { value: 4135, sep: true, unit: 'artikel', text: 'diterbitkan sejak Mac 2017 sehingga 15 Nov 2026.' },
+  { value: 253493, sep:true, unit: 'mesej', text: 'diproses oleh AIFA Chatbot setakat 15 Nov 2026.' },
 ];
 
 /* About us page (app/about-us) */
