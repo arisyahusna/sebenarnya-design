@@ -3711,6 +3711,42 @@ input::placeholder { color: var(--text); }
 .about-hero-link:hover { color: var(--red); }
 .about-hero-link:hover svg { transform: translateX(3px); }
 
+/* Vision | mission: two columns with a thin line between (stacked with a line between on phones) */
+.about-vm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+.about-vm-sep { background-color: var(--line); }
+
+.about-vm-item h2 {
+  width: auto;
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.about-vm-item p {
+  max-width: 40em;
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+  opacity: var(--fade);
+}
+
+@media (max-width: 1024px) {
+  .about-vm { gap: var(--space-8); }
+}
+
+@media (max-width: 768px) {
+  .about-vm { grid-template-columns: 1fr; gap: var(--space-6); }
+  .about-vm-sep { height: 1px; }
+  .about-vm-item p { font-size: var(--fs-body); }
+}
+
 /* Banner image with fact pills on top */
 .about-hero-media {
   position: relative;

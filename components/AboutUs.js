@@ -25,12 +25,10 @@ export default function AboutUs() {
   );
 }
 
-// Hero: title and intro
+// Hero (anchor: /about-us/#tentang-kami): title and intro, then vision | mission side by side
 function Hero() {
   return (
-    <section className="about-hero container" aria-labelledby="about-hero-title">
-
-
+    <section className="about-hero container" id="tentang-kami" aria-labelledby="about-hero-title">
       <h1 className="about-hero-title" id="about-hero-title">
         <span>{hero.title}</span>
         <br />
@@ -39,7 +37,18 @@ function Hero() {
 
       <div className="about-hero-row">
         <p className="about-hero-lead">{hero.lead}</p>
+      </div>
 
+      <div className="about-vm">
+        <article className="about-vm-item">
+          <h2>{hero.vision.title}</h2>
+          <p>{hero.vision.text}</p>
+        </article>
+        <span className="about-vm-sep" aria-hidden="true" />
+        <article className="about-vm-item">
+          <h2>{hero.mission.title}</h2>
+          <p>{hero.mission.text}</p>
+        </article>
       </div>
     </section>
   );

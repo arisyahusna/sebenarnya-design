@@ -189,12 +189,21 @@ export const viewershipStats = [
 
 /* About us page (app/about-us) */
 // Hero (components/AboutUs.js). `title` is bold, `subtitle` is light, `accent` is the serif italic ending.
+// `vision` and `mission` sit side by side under the intro, with a line between them.
 export const aboutHero = {
   title: 'Tentang Sebenarnya.my.',
   subtitle: 'Portal semakan fakta rasmi Malaysia,',
   accent: 'sejak 2017.',
   lead:
     'Sebenarnya.my merupakan portal semakan fakta yang dibangunkan oleh Suruhanjaya Komunikasi dan Multimedia Malaysia (MCMC) dan dilancarkan pada Mac 2017. Portal ini berfungsi sebagai pusat sehenti yang menyediakan maklumat sahih, penjelasan rasmi dan hasil semakan fakta melalui kerjasama dengan kementerian, dan agensi kerajaan.',
+  vision: {
+    title: 'Visi',
+    text: 'Menjadi platform semakan fakta yang dipercayai dan menjadi rujukan utama masyarakat Malaysia dalam mendapatkan maklumat yang sahih, tepat dan berwibawa.',
+  },
+  mission: {
+    title: 'Misi',
+    text: 'Memperkasa masyarakat melalui semakan fakta, pengesahan maklumat bersama agensi berkaitan dan penyebaran maklumat rasmi bagi membendung berita palsu serta membudayakan amalan semak sebelum sebar.',
+  },
 };
 
 // What we do (components/AboutUs.js). Title reads: `titleStart` + serif italic `accent`, then `titleEnd` on a new line.
