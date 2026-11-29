@@ -1,18 +1,19 @@
 import Link from 'next/link';
 import FlipCard from './FlipCard';
-import { articles } from '@/data/content';
-import { articleHref } from '@/lib/articles';
+import { articles, articleStatus } from '@/data/content';
+import { agencyParts, articleHref } from '@/lib/articles';
 
-// The 6 newest articles, shaped for the flip card
+// The 4 newest articles, shaped for the flip card
 const latest = [...articles]
   .sort((a, b) => b.date.localeCompare(a.date))
-  .slice(0, 6)
+  .slice(0, 4)
   .map((a) => ({
     title: a.title,
     summary: a.lead,
     image: a.image,
     alt: a.alt,
-    author: a.agency,
+    tag: articleStatus[a.status],
+    source: agencyParts(a.agency.name).short,
     href: articleHref(a),
   }));
 

@@ -1750,7 +1750,7 @@ input::placeholder { color: var(--text); }
 /* Popular fact-checks */
 .popular-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--grid-gap);
   width: 100%;
   margin-bottom: var(--space-8);
@@ -1791,20 +1791,15 @@ input::placeholder { color: var(--text); }
   backface-visibility: hidden;
 }
 
-/* Front */
-.flip-front { background-color: var(--input-bg); }
-
-/* Fixed square frame: every photo is cropped to the same size, whatever its shape */
-.flip-thumb {
-  position: relative;
-  flex: none;
-  overflow: hidden;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  line-height: 0;
+/* Both faces: portrait photo frame, content laid over the photo */
+.flip-front,
+.flip-back {
+  aspect-ratio: 4 / 5;
+  color: var(--white);
+  background-color: var(--dark);
 }
 
-.flip-thumb > img {
+.flip-photo {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1813,12 +1808,50 @@ input::placeholder { color: var(--text); }
   object-position: center;
 }
 
+/* Front: dark fade at the bottom keeps the white title readable on any photo */
+.flip-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .3) 38%, transparent 62%);
+  pointer-events: none;
+}
+
+/* Verdict tag, top-right */
+.flip-tag {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: 1.5;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 100px;
+  background: rgba(0, 0, 0, .28);
+  backdrop-filter: blur(10px);
+}
+
+.flip-tag i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
 .flip-title {
+  position: relative;
+  z-index: 1;
   width: auto;
-  margin: 0;
-  padding: var(--space-3) var(--space-4) var(--space-4);
+  margin: auto 0 0; /* pushed to the bottom of the card */
+  padding: var(--card-pad);
   font-size: var(--fs-h4);
+  font-weight: 500;
   line-height: 1.3;
+  color: var(--white);
 }
 
 /* Invisible button over the whole front, for keyboard users */
@@ -1833,71 +1866,86 @@ input::placeholder { color: var(--text); }
   cursor: pointer;
 }
 
-/* Back */
+/* Back: same photo, frosted panel along the bottom */
 .flip-back {
-  gap: var(--space-3);
-  padding: var(--card-pad);
-  color: var(--white);
-  background-color: var(--dark);
+  justify-content: flex-end;
+  padding: var(--space-3);
   transform: rotateY(180deg);
 }
 
-.flip-source {
-  padding-right: 34px;
-  font-size: var(--fs-caption);
-  line-height: 1.3;
-  opacity: .65;
+/* Source tag on top; summary with the arrow link at its bottom-right.
+   Tinted dark so the text stays readable on light photos (the blur is skipped
+   by browsers on a flipped 3D face, so it can't be relied on) */
+.flip-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: calc(var(--radius) - var(--space-3));
+  background: rgba(21, 22, 24, .55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
-.flip-back-title {
-  width: auto;
-  margin: 0;
-  font-size: var(--fs-lead);
-  line-height: 1.25;
+.flip-source {
+  grid-column: 1 / -1;
+  justify-self: start;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: 1.5;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 100px;
 }
 
 .flip-summary {
+  display: -webkit-box;
   margin: 0;
+  overflow: hidden;
   font-size: var(--fs-small);
   line-height: 1.45;
-  opacity: .85;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
 }
 
+/* Round arrow link, bottom-right of the panel */
 .flip-read {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: var(--space-2);
-  margin-top: auto; /* sits at the bottom of the card */
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--fs-caption);
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--text);
-  border-radius: 100px;
-  background-color: var(--white);
-  transition: background-color .2s ease;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--white);
+  border-radius: 50%;
+  background-color: var(--dark);
+  transition: transform .2s ease;
 }
 
-.flip-read:hover { background-color: var(--tag-bg); }
-.flip-read svg { transition: transform .2s ease; }
-.flip-read:hover svg { transform: translateX(3px); }
+.flip-read:hover { transform: scale(1.08); }
 .flip-read:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
 
 .flip-close {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  z-index: 1;
+  top: var(--space-4);
+  right: var(--space-4);
   display: grid;
   place-items: center;
   width: 30px;
   height: 30px;
   padding: 0;
   color: var(--white);
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, .5);
   border-radius: 50%;
-  background: rgba(255, 255, 255, .14);
+  background: rgba(0, 0, 0, .28);
+  backdrop-filter: blur(10px);
   cursor: pointer;
 }
 
@@ -1914,43 +1962,31 @@ input::placeholder { color: var(--text); }
   .flip-inner { transition: none; }
 }
 
-@media (max-width: 1480px) {
-  .popular-grid {
-    grid-template-columns: repeat(5, 1fr);
-  }
+/* 4 cards: one row of 4, then 2 × 2 on smaller screens */
+/* Narrower cards: source tag and arrow share the top row, summary gets the full width */
+@media (max-width: 1280px) {
+  .flip-source { grid-column: 1; align-self: center; }
+  .flip-read { grid-row: 1; grid-column: 2; }
+  .flip-summary { grid-column: 1 / -1; -webkit-line-clamp: 4; }
 }
 
 @media (max-width: 768px) {
-  .flip-title { padding: var(--space-3); }
-}
-
-@media (max-width: 1480px) and (min-width: 769px) {
-  .card-popular:nth-child(6) { display: none; }
-}
-
-@media (max-width: 1024px) {
-  .popular-grid { grid-template-columns: repeat(4, 1fr); }
-}
-
-@media (max-width: 1024px) and (min-width: 769px) {
-  .card-popular:nth-child(5) { display: none; }
-}
-
-@media (max-width: 768px) {
-  .popular-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 480px) {
   .popular-grid { grid-template-columns: repeat(2, 1fr); }
-
-  .card-popular:nth-child(5),
-  .card-popular:nth-child(6) { display: none; }
+  .flip-title { padding: var(--space-4); }
 }
 
-@media (max-width: 320px) {
-  .card-popular .card-avatar { display: none; }
+/* Phones: small cards, so tighter spacing and a shorter summary */
+@media (max-width: 480px) {
+  .flip-face { border-radius: calc(var(--radius) / 1.5); }
+  .flip-tag,
+  .flip-close { top: var(--space-2); right: var(--space-2); }
+  .flip-tag { padding: 2px var(--space-2); gap: var(--space-1); }
+  .flip-title { padding: var(--space-3); font-size: var(--fs-body); }
+  .flip-back { padding: var(--space-2); }
+  .flip-panel { gap: var(--space-2); padding: var(--space-3); border-radius: calc(var(--radius) / 1.5 - var(--space-2)); }
+  .flip-source { padding: 2px var(--space-2); }
+  .flip-summary { font-size: var(--fs-caption); }
+  .flip-read { width: 30px; height: 30px; }
 }
 
 /* Footer */
@@ -2237,11 +2273,7 @@ input::placeholder { color: var(--text); }
 .hero-carousel .hcta { display: inline-flex; align-items: center; gap: var(--space-2); background: #E1251B; color: #fff; border-radius: 99px; padding: var(--space-3) var(--space-6); font-size: var(--fs-small); font-weight: 500; cursor: pointer; transition: background .2s; }
 .hero-carousel .hcta:hover { background: #c71e15; }
 
-/* Arrows + counter */
-.hero-carousel .harr { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); background: rgba(0, 0, 0, .35); backdrop-filter: blur(10px); color: #fff; cursor: pointer; display: grid; place-items: center; transition: background .2s; }
-.hero-carousel .harr:hover { background: rgba(0, 0, 0, .6); }
-.hero-carousel .harr.l { left: calc(var(--pad) + 20px); }
-.hero-carousel .harr.r { right: calc(var(--pad) + 20px); }
+/* Counter */
 .hero-carousel .hcnt { position: absolute; z-index: 5; right: calc(var(--pad) + 30px); bottom: 26px; color: rgba(255, 255, 255, .7); font-size: var(--fs-small); font-variant-numeric: tabular-nums; pointer-events: none; }
 .hero-carousel .hcnt b { color: #fff; font-weight: 600; }
 
@@ -2257,10 +2289,6 @@ input::placeholder { color: var(--text); }
 .hero-carousel .play:hover, .hero-carousel .dots button:hover { filter: brightness(.95); }
 
 @keyframes hero-carousel-fill { to { transform: scaleX(1); } }
-
-@media (max-width: 960px) {
-  .hero-carousel .harr { display: none; }
-}
 
 @media (max-width: 833px) {
   .hero-carousel { --w: calc(100vw - 32px); }
@@ -2642,7 +2670,7 @@ input::placeholder { color: var(--text); }
 /* Grid + cards (reuses .card / .thumb / .card-avatar / .card-title) */
 .article-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(5, 1fr); /* at most 5 cards per row */
   gap: var(--space-8) var(--grid-gap);
 }
 
@@ -2672,9 +2700,8 @@ input::placeholder { color: var(--text); }
 }
 
 .share--compact .share-btn {
+  width: 28px;
   height: 28px;
-  padding: 0 var(--space-3);
-  font-size: var(--fs-caption);
   border-color: transparent;
   background: rgba(255, 255, 255, .9);
   backdrop-filter: blur(10px);
@@ -2723,16 +2750,53 @@ input::placeholder { color: var(--text); }
   opacity: .6;
 }
 
+/* Numbered pagination under the grid (reuses .filter-arrow and .filter-chip) */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-12);
+}
+
+.pagination .filter-arrow { display: grid; }
+
+.pagination-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-num {
+  justify-content: center;
+  min-width: 40px;
+  padding: 0 var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-num.active { cursor: default; }
+
+.pagination-gap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 40px;
+  font-size: var(--fs-body);
+  opacity: .6;
+}
+
 .article-empty {
   padding: var(--space-16) 0;
   text-align: center;
 }
 
 .article-empty p { margin: 0 0 var(--space-4); font-size: var(--fs-lead); }
-
-@media (max-width: 1480px) {
-  .article-grid { grid-template-columns: repeat(5, 1fr); }
-}
 
 @media (max-width: 1024px) {
   .article-grid { grid-template-columns: repeat(4, 1fr); }
@@ -2746,11 +2810,13 @@ input::placeholder { color: var(--text); }
 
 @media (max-width: 480px) {
   .article-grid { grid-template-columns: repeat(2, 1fr); }
-
-  /* Icon-only share pill on small cards (the button keeps its aria-label) */
   .article-media > .share { top: 8px; right: 8px; }
-  .share--compact .share-btn { width: 28px; padding: 0; justify-content: center; }
-  .share--compact .share-label { display: none; }
+
+  .pagination { gap: var(--space-1); margin-top: var(--space-8); }
+  .pagination-pages { gap: var(--space-1); }
+  .page-num { min-width: 36px; height: 36px; padding: 0 var(--space-2); font-size: var(--fs-small); }
+  .pagination .filter-arrow { width: 36px; height: 36px; }
+  .pagination-gap { min-width: 16px; height: 36px; }
 }
 
 @media (max-width: 1280px) {
@@ -2854,14 +2920,14 @@ input::placeholder { color: var(--text); }
 /* Share button + menu (components/ShareButton.js) */
 .share { position: relative; }
 
+/* Round icon button */
 .share-btn {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: center;
+  width: 36px;
   height: 36px;
-  padding: 0 var(--space-4);
-  font-size: var(--fs-small);
-  font-weight: 600;
+  padding: 0;
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 100px;

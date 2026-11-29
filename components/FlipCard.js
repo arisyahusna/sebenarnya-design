@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
-// Card that flips to show the article summary and a "Read More" link.
+// Full-bleed photo card that flips to show the article summary and a "Read More" link.
 // Mouse: flips on hover. Touch, click or keyboard: tap/click/Enter toggles it.
-// `post` = { title, summary, image, alt, author: { name, image }, href }
+// `post` = { title, summary, image, alt, tag: { label, color }, source, href }
 export default function FlipCard({ post }) {
   const [flipped, setFlipped] = useState(false);
   const frontBtnRef = useRef(null);
@@ -38,14 +38,13 @@ export default function FlipCard({ post }) {
       onClick={toggle}
     >
       <div className="flip-inner">
-        {/* Front: image + title */}
+        {/* Front: photo, verdict tag top-right, title over the bottom of the photo */}
         <div className="flip-face flip-front" inert={flipped}>
-          <div className="flip-thumb">
-            <img src={post.image} alt={post.alt} loading="lazy" />
-            <div className="card-avatar" title={post.author.name}>
-              <img src={post.author.image} alt={post.author.name} loading="lazy" />
-            </div>
-          </div>
+          <img className="flip-photo" src={post.image} alt={post.alt} loading="lazy" />
+          <span className="flip-tag">
+            <i style={{ background: post.tag.color }} />
+            {post.tag.label}
+          </span>
           <h3 className="flip-title">{post.title}</h3>
           <button
             ref={frontBtnRef}
@@ -55,22 +54,23 @@ export default function FlipCard({ post }) {
           />
         </div>
 
-        {/* Back: summary + link */}
+        {/* Back: same photo with a frosted panel holding the source, summary and link */}
         <div className="flip-face flip-back" inert={!flipped}>
+          <img className="flip-photo" src={post.image} alt="" loading="lazy" />
           <button type="button" className="flip-close" aria-label="Show front of card">
-            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
               <path d="M1 1l12 12M13 1L1 13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
           </button>
-          <small className="flip-source">{post.author.name}</small>
-          {/* <h3 className="flip-back-title">{post.title}</h3> */}
-          <p className="flip-summary">{post.summary}</p>
-          <Link ref={readRef} className="flip-read" href={post.href}>
-            Baca lebih lanjut
-            <svg width="14" height="12" viewBox="0 0 14 12" aria-hidden="true">
-              <path d="M1 6h11M8 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </Link>
+          <div className="flip-panel">
+            <small className="flip-source">{post.source}</small>
+            <p className="flip-summary">{post.summary}</p>
+            <Link ref={readRef} className="flip-read" href={post.href} aria-label={`Baca lebih lanjut: ${post.title}`}>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+          </div>
         </div>
       </div>
     </article>

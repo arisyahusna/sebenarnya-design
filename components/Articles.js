@@ -26,6 +26,23 @@ const SORT_OPTIONS = [
   { id: 'za', label: 'Tajuk Z–A', compare: (a, b) => b.title.localeCompare(a.title, 'ms', { sensitivity: 'base' }) },
 ];
 
+// Articles per page; more than this splits the results into numbered pages
+const PAGE_SIZE = 5;
+
+// Page buttons to show: every page when there are few, otherwise the first, the last
+// and the pages around the current one, with "…" for the gaps
+function pageItems(current, total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  const items = [1];
+  if (start > 2) items.push('…');
+  for (let p = start; p <= end; p++) items.push(p);
+  if (end < total - 1) items.push('…');
+  items.push(total);
+  return items;
+}
+
 const pad = (n) => String(n).padStart(2, '0');
 
 // Local date as YYYY-MM-DD, so dates can be compared as plain strings
@@ -99,6 +116,25 @@ export default function Articles() {
   };
 
   const list = filterArticles(query, category, range, from, to, sort);
+
+  // Pagination. The page is stored with the filters it was picked under, so any change
+  // to the search, filters or sort goes back to page 1.
+  const filterKey = [query, category, range, from, to, sort].join('|');
+  const [paging, setPaging] = useState({ key: filterKey, page: 1 });
+  const pageCount = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  const page = paging.key === filterKey ? Math.min(paging.page, pageCount) : 1;
+  const pageList = list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const resultsRef = useRef(null);
+
+  const goToPage = (p) => {
+    setPaging({ key: filterKey, page: p });
+    // If the top of the results has scrolled out of view, bring it back
+    const el = resultsRef.current;
+    if (el && el.getBoundingClientRect().top < 0) {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    }
+  };
 
   const reset = () => {
     changeQuery('');
@@ -213,11 +249,57 @@ export default function Articles() {
 
       {/* Results */}
       {list.length > 0 ? (
-        <div className="article-grid">
-          {list.map((a) => (
-            <ArticleCard key={a.title} article={a} />
-          ))}
-        </div>
+        <>
+          <div className="article-grid" ref={resultsRef}>
+            {pageList.map((a) => (
+              <ArticleCard key={a.title} article={a} />
+            ))}
+          </div>
+
+          {pageCount > 1 && (
+            <nav className="pagination" aria-label="Halaman artikel">
+              <button
+                type="button"
+                className="filter-arrow"
+                aria-label="Halaman sebelumnya"
+                disabled={page === 1}
+                onClick={() => goToPage(page - 1)}
+              >
+                <svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1L1 7l6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+
+              <ol className="pagination-pages">
+                {pageItems(page, pageCount).map((p, i) => (
+                  <li key={p === '…' ? `gap-${i}` : p}>
+                    {p === '…' ? (
+                      <span className="pagination-gap" aria-hidden="true">…</span>
+                    ) : (
+                      <button
+                        type="button"
+                        className={p === page ? 'filter-chip page-num active' : 'filter-chip page-num'}
+                        aria-label={`Halaman ${p}`}
+                        aria-current={p === page ? 'page' : undefined}
+                        onClick={() => p !== page && goToPage(p)}
+                      >
+                        {p}
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ol>
+
+              <button
+                type="button"
+                className="filter-arrow"
+                aria-label="Halaman seterusnya"
+                disabled={page === pageCount}
+                onClick={() => goToPage(page + 1)}
+              >
+                <svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+            </nav>
+          )}
+        </>
       ) : (
         <div className="article-empty" role="alert">
           <p>

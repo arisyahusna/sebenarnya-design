@@ -110,7 +110,7 @@ export default function Carousel() {
     let wheelLock = false;
 
     const down = (e) => {
-      if (e.button !== 0 || e.target.closest('.harr')) return;
+      if (e.button !== 0) return;
       start = { x: e.clientX, y: e.clientY, id: e.pointerId };
       moved = false;
     };
@@ -150,7 +150,7 @@ export default function Carousel() {
         e.stopPropagation();
         return;
       }
-      if (e.target.closest('.harr, .hcta')) return;
+      if (e.target.closest('.hcta')) return;
       const slide = e.target.closest('.slide');
       if (slide) window.location.href = slides[+slide.dataset.i].href;
     };
@@ -239,12 +239,6 @@ export default function Carousel() {
           ))}
         </div>
 
-        <button className="harr l" aria-label="Slaid sebelumnya" onClick={() => step(-1)}>
-          <svg width="10" height="16" viewBox="0 0 10 16"><path d="M8 2L2 8l6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
-        <button className="harr r" aria-label="Slaid seterusnya" onClick={() => step(1)}>
-          <svg width="10" height="16" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
         <span className="hcnt"><b>{pad(index + 1)}</b> / {pad(COUNT)}</span>
       </div>
 

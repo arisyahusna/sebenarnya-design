@@ -11,7 +11,7 @@ const TARGETS = [
   { label: 'Telegram', href: 'https://t.me/share/url?url={url}&text={text}' },
 ];
 
-// "Kongsi" button: uses the phone's share sheet when there is one, otherwise a menu.
+// Share ("Kongsi") icon button: uses the phone's share sheet when there is one, otherwise a menu.
 // `path` shares that page (e.g. an article card) instead of the current one;
 // `compact` is the small pill that sits on a card image.
 export default function ShareButton({ title, path, compact = false }) {
@@ -61,10 +61,12 @@ export default function ShareButton({ title, path, compact = false }) {
 
   return (
     <div className={compact ? 'share share--compact' : 'share'} ref={wrapRef}>
+      {/* Icon only: the aria-label names it for screen readers, the title shows a tooltip */}
       <button
         type="button"
         className="share-btn"
-        aria-label={compact ? `Kongsi: ${title}` : undefined}
+        aria-label={`Kongsi: ${title}`}
+        title="Kongsi"
         aria-expanded={open}
         aria-haspopup="true"
         onClick={share}
@@ -72,7 +74,6 @@ export default function ShareButton({ title, path, compact = false }) {
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M10 13V3M6 6.5L10 2.5l4 4M4 10v6.5h12V10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <span className="share-label">Kongsi</span>
       </button>
 
       {open && (
