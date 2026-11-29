@@ -25,6 +25,7 @@ export const navLinks = [
     label: 'Tentang Kami',
     href: '/about-us/',
     children: [
+      { label: 'Tentang Kami', href: '/about-us/#tentang-kami' },
       { label: 'Berita dan Galeri', href: '/about-us/#berita-galeri' },
       { label: 'Logo', href: '/about-us/#logo' },
     ],
