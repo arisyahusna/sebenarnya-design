@@ -1,13 +1,12 @@
 import Link from 'next/link';
 import ShareButton from './ShareButton';
 import { articleStatus } from '@/data/content';
-import { agencyParts, articleActions, formatDate, getCategoryLabel } from '@/lib/articles';
+import { agencyParts, formatDate, getCategoryLabel } from '@/lib/articles';
 
 // Full article page: tags, title, meta + share, image, body
 export default function ArticleDetail({ article }) {
   const status = articleStatus[article.status];
   const { short, full } = agencyParts(article.agency.name);
-  const actions = articleActions(article);
 
   return (
     <article className="post-page">
@@ -53,17 +52,6 @@ export default function ArticleDetail({ article }) {
           <h2>Penjelasan Rasmi</h2>
           <p>{article.explanation}</p>
           <p>Sentiasa rujuk saluran rasmi {short} untuk perkembangan terkini.</p>
-        </section>
-
-        <section>
-          <h2>Apa Yang Perlu Anda Buat</h2>
-          <ul>
-            {actions.map((a) => (
-              <li key={a.title}>
-                <b>{a.title}:</b> {a.text}
-              </li>
-            ))}
-          </ul>
         </section>
       </div>
     </article>

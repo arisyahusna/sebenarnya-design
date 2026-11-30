@@ -454,7 +454,6 @@ const agencyLogo = (name) => withBase(`/images/authors/agency-${name}.webp`);
 // `date` = YYYY-MM-DD
 // `views` = view count, used by the "Paling popular" sort (placeholder figures until real analytics are wired up)
 // `slug` = page address (/article/<slug>); `lead` + `explanation` = article body
-// optional `actions` = [{ title, text }] to replace the default "Apa Yang Perlu Anda Buat" list
 export const articles = [
   {
     title: 'Mesej pautan pendaftaran bantuan tunai di WhatsApp adalah palsu',
