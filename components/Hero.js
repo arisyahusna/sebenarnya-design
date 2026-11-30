@@ -32,7 +32,7 @@ export default function Hero() {
           <h1 className="hero-title">
             <span>Hai, kami Sebenarnya.my.</span>
             <br />
-            <em className="hero-tagline">Semak dakwaan. Temukan kebenaran.</em>
+            <em className="hero-tagline">Semakan Berasaskan Fakta,<br></br>Pengesahan Bersumberkan Maklumat Rasmi.</em>
           </h1>
 
           <div className="form-wrap">
